@@ -8,12 +8,16 @@ use std::fmt;
 use structopt::StructOpt;
 
 #[derive(StructOpt)]
+#[structopt(about = "Compute statistics about Bernoulli trials.")]
 struct Opt {
-    #[structopt(short)]
+    #[structopt(short, help = "Number of trials")]
     n: f64,
-    #[structopt(short)]
+    #[structopt(short, help = "Probability of a trial succeeding")]
     p: f64,
-    #[structopt(short)]
+    #[structopt(
+        short,
+        help = "Exact number of successes to calculate a probability for"
+    )]
     k: Option<f64>,
 }
 
