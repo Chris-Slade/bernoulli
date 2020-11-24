@@ -23,6 +23,7 @@ struct Stats {
     all_failures: f64,
     at_least_one_success: f64,
     at_least_one_failure: f64,
+    expected_value: f64,
     k_successes: Option<f64>,
 }
 
@@ -30,11 +31,13 @@ impl fmt::Display for Stats {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "All successes:\t{:.10} ({})\n\
+            "Expected number of successes:\t{}\n\
+             All successes:\t{:.10} ({})\n\
              All failures:\t{:.10} ({})\n\
              At least one success:\t{:.10} ({})\n\
              At least one failure:\t{:.10} ({})\n\
              {}",
+            self.expected_value,
             self.all_successes,
             Fraction::from(self.all_successes),
             self.all_failures,
@@ -50,7 +53,6 @@ impl fmt::Display for Stats {
     }
 }
 
-// TODO expected value
 fn main() -> Result<()> {
     let opt = Opt::from_args();
     let stats = compute_stats(opt)?;
@@ -59,11 +61,13 @@ fn main() -> Result<()> {
 }
 
 fn compute_stats(opt: Opt) -> Result<Stats> {
+    let expected_value = opt.n * opt.p;
     let all_successes = bernoulli(opt.n, opt.n, opt.p)?; // k = n successes
     let all_failures = bernoulli(opt.n, 0., opt.p)?; // k = 0 successes
     let at_least_one_success = 1. - all_failures;
     let at_least_one_failure = 1. - all_successes;
     Ok(Stats {
+        expected_value,
         all_successes,
         all_failures,
         at_least_one_success,
