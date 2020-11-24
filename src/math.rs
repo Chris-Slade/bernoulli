@@ -14,8 +14,8 @@ pub fn choose(n: f64, k: f64) -> Result<f64> {
 
 pub fn fact(n: f64) -> Result<f64> {
     ensure!(n >= 0., "factorial <0 is not defined");
-    let mut total = 1;
-    for n in 2..=(n as i32) {
+    let mut total: i64 = 1;
+    for n in 2..=(n as i64) {
         total *= n;
     }
     Ok(total as f64)
